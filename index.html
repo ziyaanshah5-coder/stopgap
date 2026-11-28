@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Stopgap connects students waiting mid-route with drivers who have free seats.">
+<title>Stopgap — catch a ride mid-route</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Stopgap</h1>
+    <p>For the stretch of road between stops. Request a ride from wherever you're actually standing — drivers with a spare seat pick you up.</p>
+  </div>
+  <div class="board" role="tablist" aria-label="Choose your role">
+    <button id="tabPassenger" role="tab" aria-selected="true" class="active">I'M WAITING</button>
+    <button id="tabDriver" role="tab" aria-selected="false">I'M DRIVING</button>
+  </div>
+</header>
+
+<main>
+  <!-- PASSENGER -->
+  <section id="viewPassenger" class="view" role="tabpanel">
+    <div class="grid">
+      <form class="panel" id="requestForm" autocomplete="off">
+        <h2><span class="dot"></span>Request a pickup</h2>
+        <label for="pName">Your name</label>
+        <input id="pName" required maxlength="40" placeholder="e.g. Ritika Sharma">
+        <label for="pRoute">Route / road you're on</label>
+        <input id="pRoute" required maxlength="60" placeholder="e.g. College Road – Sector 12">
+        <div class="row2">
+          <div>
+            <label for="pWhere">Where you're standing</label>
+            <input id="pWhere" required maxlength="60" placeholder="e.g. near Gupta Medical">
+          </div>
+          <div>
+            <label for="pTo">Headed to</label>
+            <input id="pTo" required maxlength="60" placeholder="e.g. City Polytechnic">
+          </div>
+        </div>
+        <label for="pTime">Time you need pickup <span class="opt">(optional)</span></label>
+        <input id="pTime" type="time">
+        <button class="btn" type="submit">Send request</button>
+        <p class="hint">Your request goes to drivers who are online on the same route and have a free seat.</p>
+      </form>
+
+      <div class="panel">
+        <h2><span class="dot"></span>Your spot on the route</h2>
+        <div class="route-strip">
+          <div class="track">
+            <div class="stop" style="left:6%"></div><div class="stop-label" style="left:6%">Stop A</div>
+            <div class="stop" style="left:94%"></div><div class="stop-label" style="left:94%;transform:translateX(-90%)">Stop B</div>
+            <div class="you" id="youMarker"></div>
+          </div>
+        </div>
+        <p class="hint">You're the red dot — mid-route, off any official stop. That's the gap Stopgap fills.</p>
+        <h2 class="spaced"><span class="dot"></span>Your requests</h2>
+        <div id="myRequests"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DRIVER -->
+  <section id="viewDriver" class="view" role="tabpanel" hidden>
+    <div class="grid">
+      <div class="panel">
+        <h2><span class="dot"></span>Vehicle status</h2>
+
+        <form id="driverSetup" autocomplete="off">
+          <label for="dVehicle">Vehicle type</label>
+          <select id="dVehicle">
+            <option>Bus</option>
+            <option>Auto</option>
+            <option>Traveller van</option>
+          </select>
+          <div class="row2">
+            <div>
+              <label for="dRoute">Route</label>
+              <input id="dRoute" required maxlength="60" placeholder="e.g. College Road – Sector 12">
+            </div>
+            <div>
+              <label for="dSeats">Total seats</label>
+              <input id="dSeats" type="number" min="1" max="40" value="6" required>
+            </div>
+          </div>
+          <button class="btn" type="submit">Go online</button>
+          <p class="hint">Use the exact same route text as the passenger so requests match.</p>
+        </form>
+
+        <div id="driverLive" hidden>
+          <p class="hint" id="driverStatusText"></p>
+          <div class="seats" id="seatGrid"></div>
+          <h2 class="spaced"><span class="dot"></span>On board / booked</h2>
+          <div id="driverAccepted"></div>
+          <button class="btn secondary" data-action="offline">Go offline</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2><span class="dot"></span>Pickup requests on your route</h2>
+        <div id="driverRequests"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Prototype — data is stored in this browser only. Open this page in two tabs (one as passenger, one as driver) to try the full flow.
+  <br><button class="link" data-action="reset">Reset demo data</button>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
